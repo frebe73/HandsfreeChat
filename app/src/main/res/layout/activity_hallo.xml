@@ -9,7 +9,7 @@
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
         android:scaleType="centerCrop"
-        android:src="@drawable/bg_radio" />
+        android:src="@drawable/bg_waves" />
 
     <FrameLayout
         android:id="@+id/content"

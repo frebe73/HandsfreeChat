@@ -11,10 +11,17 @@ android {
         applicationId = "se.handsfree.hallo"
         minSdk = 31
         targetSdk = 36
-        versionCode = 19
-        versionName = "3.10"
+        versionCode = 20
+        versionName = "3.11"
         ndk { abiFilters += "arm64-v8a" }
     }
+    buildTypes {
+        release {
+            // Samma nyckel som testversionen, så att appen kan uppdateras utan att tappa behörigheter och modell.
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

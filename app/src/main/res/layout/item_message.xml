@@ -35,7 +35,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="end"
-            android:textColor="@color/text_muted"
+            android:textColor="@color/bubble_time"
             android:textSize="12sp" />
     </LinearLayout>
 </LinearLayout>

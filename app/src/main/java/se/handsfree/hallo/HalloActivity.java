@@ -124,7 +124,7 @@ public class HalloActivity extends Activity implements Dictation.Listener {
                 : new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
         panel.setGravity(landscape ? Gravity.CENTER : Gravity.CENTER_HORIZONTAL);
         status.setMaxLines(landscape ? 3 : 6);
-        ((ImageView) findViewById(R.id.background)).setImageResource(R.drawable.bg_radio);
+        ((ImageView) findViewById(R.id.background)).setImageResource(R.drawable.bg_waves);
     }
 
     /** Från appikonen, till skillnad från headsetknappen och telefonens assistentgest. */
