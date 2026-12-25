@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<voice-interaction-service xmlns:android="http://schemas.android.com/apk/res/android"
+    android:recognitionService="se.handsfree.hallo.NoRecognitionService"
+    android:sessionService="se.handsfree.hallo.AssistantSessionService"
+    android:settingsActivity="se.handsfree.hallo.SettingsActivity"
+    android:supportsAssist="true" />
