@@ -11,8 +11,8 @@ android {
         applicationId = "se.handsfree.hallo"
         minSdk = 31
         targetSdk = 36
-        versionCode = 20
-        versionName = "3.11"
+        versionCode = 21
+        versionName = "3.12"
         ndk { abiFilters += "arm64-v8a" }
     }
     buildTypes {

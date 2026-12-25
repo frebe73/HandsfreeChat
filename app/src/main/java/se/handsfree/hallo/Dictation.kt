@@ -13,6 +13,7 @@ import android.media.MediaRecorder
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
+import android.text.Html
 import com.k2fsa.sherpa.onnx.OfflineModelConfig
 import com.k2fsa.sherpa.onnx.OfflineRecognizer
 import com.k2fsa.sherpa.onnx.OfflineRecognizerConfig
@@ -268,7 +269,7 @@ class Dictation private constructor(private val app: Context) {
                     try {
                         stream.acceptWaveform(samples.copyOfRange(start, minOf(start + MAX_CHUNK_SAMPLES, samples.size)), SAMPLE_RATE)
                         rec.decode(stream)
-                        rec.getResult(stream).text.trim()
+                        plainText(rec.getResult(stream).text)
                     } finally {
                         stream.release()
                     }
@@ -292,6 +293,9 @@ class Dictation private constructor(private val app: Context) {
         main.removeCallbacks(releaseModel)
         main.postDelayed(releaseModel, MODEL_IDLE_MS)
     }
+
+    /** Whisper är tränad på undertexter och kan skriva HTML-koder, till exempel &amp; i stället för &. */
+    private fun plainText(raw: String) = Html.fromHtml(raw, Html.FROM_HTML_MODE_LEGACY).toString().trim()
 
     /** En rad utan dubbla mellanslag, så att texten säkert kan jämföras med utkastet i Signal. */
     private fun formatSentence(raw: String): String {
