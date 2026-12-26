@@ -16,7 +16,7 @@ import java.util.Locale
  * så att de kan spelas upp utan fördröjning.
  */
 object Voice {
-    enum class Phrase(val text: String) { KOM("Kom"), SLUT("Slut") }
+    enum class Phrase(val text: String) { KOM("Kom"), UPPFATTAT("Uppfattat"), SKICKAT("Meddelande skickat") }
 
     private const val TAG = "Voice"
     private val main = Handler(Looper.getMainLooper())

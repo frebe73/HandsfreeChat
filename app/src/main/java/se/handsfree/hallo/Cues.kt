@@ -21,7 +21,8 @@ object Cues {
     fun play(context: Context, cue: Cue, sco: Boolean = false): Long {
         val phrase = when (cue) {
             Cue.START -> Voice.Phrase.KOM
-            Cue.SENT -> Voice.Phrase.SLUT
+            Cue.STOP -> Voice.Phrase.UPPFATTAT
+            Cue.SENT -> Voice.Phrase.SKICKAT
             else -> null
         }
         val spoken = phrase?.let { Voice.play(context, it, sco) }

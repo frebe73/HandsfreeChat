@@ -9,6 +9,8 @@ import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
 import android.view.WindowInsets
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import android.widget.ScrollView
 import android.widget.Switch
 import android.widget.TextView
@@ -89,6 +91,27 @@ class Ui(private val activity: Activity) {
         setOnCheckedChangeListener { _, on -> onChange(on) }
         card.addView(this, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
     }
+
+    /** Ett val mellan flera alternativ. */
+    fun choice(card: LinearLayout, options: List<String>, chosen: Int, onChange: (Int) -> Unit) = RadioGroup(activity).apply {
+        options.forEachIndexed { i, option ->
+            addView(RadioButton(activity).apply {
+                id = i + 1 // RadioGroup kräver id skilt från 0
+                text = option
+                textSize = 18f
+                setTextColor(activity.getColor(R.color.text))
+                setPadding(dp(12), dp(12), dp(20), dp(12))
+            }, RadioGroup.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { marginStart = dp(14) })
+        }
+        check(chosen + 1)
+        setOnCheckedChangeListener { _, id -> if (id > 0) onChange(id - 1) }
+        card.addView(this, LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT))
+    }
+
+    fun hint(card: LinearLayout, hint: Int) = card.addView(text(14f, R.color.text_muted).apply {
+        setText(hint)
+        setPadding(dp(20), dp(4), dp(20), dp(12))
+    })
 
     private fun text(size: Float, color: Int) = TextView(activity).apply {
         textSize = size

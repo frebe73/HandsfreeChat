@@ -31,6 +31,7 @@
     <string name="tap_to_talk">Tryck för att prata</string>
     <string name="setup_page_button">Behörigheter och modell</string>
     <string name="recipient">Till %1$s</string>
+    <string name="recipient_signal">Signalgrupp %1$s</string>
     <string name="mic_talk">Börja prata</string>
     <string name="mic_stop">Klar, skicka</string>
     <string name="mic_send">Skicka</string>
@@ -56,4 +57,9 @@
     <string name="choose_chat">Välj chatt</string>
     <string name="choose_chat_first">Välj först vilken chatt du vill prata i</string>
     <string name="chosen_chat">vald chatt</string>
+    <string name="settings_target">Prata med</string>
+    <string name="target_hint">ChatGPT och Claude öppnas i sitt eget röstläge, som lyssnar och svarar. Whisper används bara för Signal.</string>
+    <string name="recipient_app_description">Pratar med %1$s. Tryck för att byta i inställningarna.</string>
+    <string name="tap_to_open">Tryck för att prata med %1$s</string>
+    <string name="app_missing">%1$s kunde inte öppnas. Kontrollera att appen är installerad och att HandsfreeChat är digital assistent.</string>
 </resources>

@@ -80,7 +80,7 @@ class Dictation private constructor(private val app: Context) {
     var isRecording = false; private set
 
     @Volatile private var running = false
-    private var listener: Listener? = null
+    @Volatile private var listener: Listener? = null
     private val releaseModel = Runnable {
         decodeExec.execute { recognizer?.release(); recognizer = null }
     }
@@ -221,8 +221,9 @@ class Dictation private constructor(private val app: Context) {
             record?.let { runCatching { it.stop() }; it.release() }
             vad?.release()
         }
-        Cues.play(app, if (error != null || !speechSeen) Cues.Cue.CANCEL else Cues.Cue.STOP, sco)
-        Thread.sleep(350) // så att pipet hörs i headsetet innan ljudet kopplas om
+        val understood = error == null && speechSeen && listener === l
+        val cueMs = Cues.play(app, if (understood) Cues.Cue.STOP else Cues.Cue.CANCEL, sco)
+        Thread.sleep(cueMs + 100) // så att ljudet hörs klart i headsetet innan det kopplas om
         bt.stop()
 
         val samples = FloatArray(chunks.sumOf { it.size })
@@ -278,7 +279,11 @@ class Dictation private constructor(private val app: Context) {
             main.post {
                 if (listener === l) {
                     result.fold(
-                        { text -> l.onResult(text.takeUnless { it.isBlank() || isHallucination(it) }?.let(::formatSentence)) },
+                        { text ->
+                            val message = text.takeUnless { it.isBlank() || isHallucination(it) }?.let(::formatSentence)
+                            if (message == null) Cues.play(app, Cues.Cue.CANCEL) // "Uppfattat" har redan sagts, men inget skickas
+                            l.onResult(message)
+                        },
                         { l.onError("Fel vid transkribering: ${it.message}") },
                     )
                 }

@@ -31,6 +31,7 @@ import java.util.List;
  * Appens startsida. Mikrofonknappen eller headsetknappen startar inspelningen: spelar in vad du säger, gör om det till text och skickar
  * texten till en Signal-grupp. Det går att prata med låst telefon, men den måste låsas
  * upp innan texten skickas, eftersom Signal inte kan visas ovanpå låsskärmen.
+ * Är ChatGPT eller Claude vald öppnas i stället den appens eget röstläge.
  *
  * Byt inte namn på klassen eller paketet: då glömmer Android att användaren
  * har valt appen som standard för headsetknappen.
@@ -74,7 +75,13 @@ public class HalloActivity extends Activity implements Dictation.Listener {
         mic = findViewById(R.id.mic);
         pulse = findViewById(R.id.pulse);
         // Chattnamnen ska inte gå att läsa på en låst telefon.
-        recipient.setOnClickListener(v -> whenUnlocked(this::chooseRecipient));
+        recipient.setOnClickListener(v -> {
+            if (Target.current(this) == Target.SIGNAL) {
+                whenUnlocked(this::chooseRecipient);
+            } else {
+                openSettings();
+            }
+        });
         history = findViewById(R.id.history);
         historyAdapter = new HistoryAdapter(this);
         history.setAdapter(historyAdapter);
@@ -164,7 +171,7 @@ public class HalloActivity extends Activity implements Dictation.Listener {
 
     /** Startsidan syns ovanpå låsskärmen, men meddelandena ska inte gå att läsa där. */
     private void showHistory() {
-        SignalGroup group = SignalGroup.current(this);
+        SignalGroup group = Target.current(this) == Target.SIGNAL ? SignalGroup.current(this) : null;
         String chat = group == null ? "" : group.getId();
         List<History.Message> messages = getSystemService(KeyguardManager.class).isKeyguardLocked()
                 ? List.of() : History.get(this).messages(chat);
@@ -186,8 +193,18 @@ public class HalloActivity extends Activity implements Dictation.Listener {
     }
 
     private void showRecipient() {
+        Target target = Target.current(this);
+        if (state == State.IDLE) {
+            show(State.IDLE, idleText());
+        }
+        if (target != Target.SIGNAL) {
+            recipient.setText(getString(R.string.recipient, target.label));
+            recipient.setContentDescription(getString(R.string.recipient_app_description, target.label));
+            showHistory();
+            return;
+        }
         SignalGroup group = SignalGroup.current(this);
-        recipient.setText(group == null ? getString(R.string.choose_chat) : getString(R.string.recipient, group.getName()));
+        recipient.setText(group == null ? getString(R.string.choose_chat) : getString(R.string.recipient_signal, group.getName()));
         recipient.setContentDescription(group == null
                 ? getString(R.string.choose_chat) : getString(R.string.recipient_description, group.getName()));
         showHistory();
@@ -262,7 +279,27 @@ public class HalloActivity extends Activity implements Dictation.Listener {
         }
     }
 
+    private String idleText() {
+        Target target = Target.current(this);
+        return target == Target.SIGNAL ? getString(R.string.tap_to_talk) : getString(R.string.tap_to_open, target.label);
+    }
+
+    /** Öppnar appens eget röstläge. Den appen sköter både lyssnandet och svaret och lämnas öppen. */
+    private void openVoiceApp(Target target) {
+        if (target.openVoice(this)) {
+            finish();
+        } else {
+            Cues.play(this, Cues.Cue.ERROR);
+            show(State.IDLE, getString(R.string.app_missing, target.label));
+        }
+    }
+
     private void listen(boolean fromButton) {
+        Target target = Target.current(this);
+        if (target != Target.SIGNAL) {
+            whenUnlocked(() -> openVoiceApp(target));
+            return;
+        }
         manual = fromButton;
         unsent = null;
         if (checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED

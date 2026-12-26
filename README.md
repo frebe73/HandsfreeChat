@@ -4,9 +4,11 @@ Prata med en Signal-grupp via Bluetooth-headsetet, som med en kommunikationsradi
 
 1. Tryck på headsetets assistentknapp.
 2. Vänta på "Kom" och prata.
-3. Talet görs om till text på telefonen och skickas i Signal. Du hör "Slut" när meddelandet har skickats.
+3. När du tystnar hör du "Uppfattat". Talet görs om till text på telefonen och skickas i Signal. Du hör "Meddelande skickat" när det är klart.
 
-Nya Signal-meddelanden kan läsas upp i hörlurarna. Appen saknar internetbehörighet: taligenkänningen körs helt på telefonen.
+Nya Signal-meddelanden kan läsas upp i hörlurarna. Appen saknar internetbehörighet: taligenkänningen för Signal körs helt på telefonen.
+
+Headsetknappen kan i stället öppna röstläget i **ChatGPT** eller **Claude**. Se [Prata med ChatGPT eller Claude](#prata-med-chatgpt-eller-claude).
 
 ## Det här behövs
 
@@ -81,6 +83,16 @@ På samma sida, **Behörigheter och modell**, ska alla fyra raderna överst visa
 3. Gå till startsidan, tryck på **Välj chatt** och välj vem du vill prata med.
 
 Prova med mikrofonknappen på startsidan först, och sedan med headsetet.
+
+## Prata med ChatGPT eller Claude
+
+Öppna inställningarna med kugghjulet och välj app under **Prata med**. Headsetknappen öppnar då den appens eget röstläge, som lyssnar och svarar. Whisper används inte.
+
+- Appen måste vara installerad och du måste vara inloggad i den.
+- Claude kräver att HandsfreeChat är digital assistent (se steg 4).
+- Det du säger behandlas av den valda appen enligt dess villkor, inte på telefonen.
+- Röstläget kan fortsätta lyssna i bakgrunden. Avsluta det i appen när du är klar.
+- Är telefonen låst måste den låsas upp innan röstläget öppnas.
 
 ## Bra att veta
 
